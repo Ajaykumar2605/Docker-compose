@@ -1,0 +1,26 @@
+FROM nginx:latest
+
+# Install tools needed to download and extract templates
+RUN apt-get update && apt-get install -y \
+    curl \
+    unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set working directory
+WORKDIR /tmp
+
+# Download template (replace URL with your template ZIP)
+ARG TEMPLATE_URL="https://www.tooplate.com/zip-templates/2145_eco_lume.zip"
+
+RUN curl -L $TEMPLATE_URL -o template.zip \
+    && unzip template.zip -d template \
+    && rm template.zip \
+    && rm -rf /usr/share/nginx/html/* \
+    && cp -r template/* /usr/share/nginx/html/ \
+    && rm -rf template
+
+# Expose default NGINX port
+EXPOSE 80
+
+# Run nginx in foreground
+CMD ["nginx", "-g", "daemon off;"]
