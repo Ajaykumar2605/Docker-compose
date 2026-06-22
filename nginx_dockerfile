@@ -16,7 +16,7 @@ RUN curl -L $TEMPLATE_URL -o template.zip \
     && unzip template.zip -d template \
     && rm template.zip \
     && rm -rf /usr/share/nginx/html/* \
-    && cp -r template/* /usr/share/nginx/html/ \
+    && cp -r template/*/* /usr/share/nginx/html/ \
     && rm -rf template
 
 # Expose default NGINX port
